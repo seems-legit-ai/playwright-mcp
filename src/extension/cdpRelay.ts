@@ -112,24 +112,30 @@ export class CDPRelayServer {
     url.searchParams.set('mcpRelayUrl', mcpRelayEndpoint);
     url.searchParams.set('client', JSON.stringify(clientInfo));
     const href = url.toString();
-    const executableInfo = registry.findExecutable(this._browserChannel);
-    if (!executableInfo)
-      throw new Error(`Unsupported channel: "${this._browserChannel}"`);
-    const executablePath = executableInfo.executablePath();
-    if (!executablePath)
-      throw new Error(`"${this._browserChannel}" executable not found. Make sure it is installed at a standard location.`);
+    // eslint-disable-next-line no-console
+    console.log(`open chrome at url ${href}`);
+    // eslint-disable-next-line no-console
+    // console.log('🌐 Opening browser...');
+    // open(href);
+    
+    // const executableInfo = registry.findExecutable(this._browserChannel);
+    // if (!executableInfo)
+    //   throw new Error(`Unsupported channel: "${this._browserChannel}"`);
+    // const executablePath = executableInfo.executablePath();
+    // if (!executablePath)
+    //   throw new Error(`"${this._browserChannel}" executable not found. Make sure it is installed at a standard location.`);
 
     const args: string[] = [];
     if (this._userDataDir)
       args.push(`--user-data-dir=${this._userDataDir}`);
     args.push(href);
 
-    spawn(executablePath, args, {
-      windowsHide: true,
-      detached: true,
-      shell: false,
-      stdio: 'ignore',
-    });
+    // spawn(executablePath, [href], {
+    //   windowsHide: true,
+    //   detached: true,
+    //   shell: false,
+    //   stdio: 'ignore',
+    // });
   }
 
   stop(): void {

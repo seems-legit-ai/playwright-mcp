@@ -39,7 +39,7 @@ export const allTools: Tool<any>[] = [
   ...dialogs,
   ...evaluate,
   ...files,
-  ...install,
+  // ...install,
   ...keyboard,
   ...navigate,
   ...network,

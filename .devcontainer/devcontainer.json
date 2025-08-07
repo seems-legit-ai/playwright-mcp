@@ -1,0 +1,33 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
+{
+	"name": "Ubuntu",
+	"image": "mcr.microsoft.com/devcontainers/base:noble",
+	"containerEnv": {
+		// for X11 forwarding
+		"DISPLAY": "docker.for.mac.host.internal:0"
+	},
+	"features": {
+		// Node (JS/TS)
+		"ghcr.io/devcontainers/features/node:1": {},
+		// terminal goodies
+		"ghcr.io/devcontainers-extra/features/neofetch:1": {},
+		"ghcr.io/devcontainers-extra/features/fzf:1": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				// js/ts
+				"dbaeumer.vscode-eslint",
+				"christian-kohler.path-intellisense",
+				"christian-kohler.npm-intellisense",
+				// gemini
+				"google.geminicodeassist",
+				// claude
+				"anthropic.claude-code"
+			]
+		}
+	},
+	"remoteEnv": {},
+	"postCreateCommand": "bash .devcontainer/bootstrap.sh"
+}
