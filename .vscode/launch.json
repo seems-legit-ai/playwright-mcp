@@ -25,6 +25,20 @@
                 "<node_internals>/**"
             ],
             "console": "integratedTerminal"
+        },
+        
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "[debug] Rest API",
+            "program": "${workspaceFolder}/lib/restProgram.js",
+            "sourceMaps": true,
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "console": "integratedTerminal",
+            "args": [
+            ]
         }
     ]
 }
