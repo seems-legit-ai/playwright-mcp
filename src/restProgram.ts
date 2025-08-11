@@ -17,7 +17,6 @@
 import dotenv from 'dotenv';
 import { RestServer } from './restServer.js';
 import { contextFactory } from './browserContextFactory.js';
-import { createExtensionContextFactory } from './extension/main.js';
 import { FactoryList } from './browserServerBackend.js';
 import { Context } from './context.js';
 import { FullConfig } from './config.js';
@@ -26,8 +25,8 @@ dotenv.config();
 
 async function startServer() {
     setupExitWatchdog();
-    
-    const config: FullConfig =  {
+
+    const config: FullConfig = {
         browser: {
             browserName: 'chromium',
             isolated: false,
@@ -49,15 +48,15 @@ async function startServer() {
         saveTrace: false,
         outputDir: '',
         imageResponses: 'allow',
-    },;
+    };
     const browserContextFactory = contextFactory(config);
     const factories: FactoryList = [browserContextFactory];
-    
+
     const restServer = new RestServer(config, factories);
-    
+
     try {
         await restServer.start(config.server.port);
-        
+
         // Keep the process running
         process.on('SIGINT', async () => {
             // eslint-disable-next-line no-console
@@ -65,20 +64,19 @@ async function startServer() {
             await restServer.stop();
             process.exit(0);
         });
-        
+
         process.on('SIGTERM', async () => {
             // eslint-disable-next-line no-console
             console.log('\nShutting down REST API server...');
             await restServer.stop();
             process.exit(0);
         });
-        
+
     } catch (error) {
         // eslint-disable-next-line no-console
         console.error('Failed to start REST API server:', error);
         process.exit(1);
     }
-});
 }
 
 function setupExitWatchdog() {
@@ -91,7 +89,7 @@ function setupExitWatchdog() {
         await Context.disposeAll();
         process.exit(0);
     };
-    
+
     process.stdin.on('close', handleExit);
     process.on('SIGINT', handleExit);
     process.on('SIGTERM', handleExit);

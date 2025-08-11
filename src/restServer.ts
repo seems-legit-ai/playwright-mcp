@@ -27,6 +27,7 @@ import { packageJSON } from './package.js';
 import { FactoryList } from './browserServerBackend.js';
 import { logUnhandledError } from './log.js';
 import { z } from 'zod';
+import { zodToJsonSchema } from 'zod-to-json-schema';
 
 import type { Tool } from './tools/tool.js';
 import type { ToolCapability } from '../config.js';
@@ -73,7 +74,7 @@ export class RestServer {
       const toolSchemas = this.tools.map(tool => ({
         name: tool.schema.name,
         description: tool.schema.description,
-        inputSchema: tool.schema.inputSchema,
+        inputSchema: zodToJsonSchema(tool.schema.inputSchema),
         capability: tool.capability
       }));
       res.json(toolSchemas);
@@ -88,7 +89,7 @@ export class RestServer {
         res.json({
           name: tool.schema.name,
           description: tool.schema.description,
-          inputSchema: tool.schema.inputSchema,
+          inputSchema: zodToJsonSchema(tool.schema.inputSchema),
           capability: tool.capability
         });
       });
